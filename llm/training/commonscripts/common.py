@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from typing import Any
+from typing import Any, Sequence
 from torch.utils.data import Dataset
 
 MODEL_NAME = "Qwen/Qwen2.5-Coder-3B-Instruct"
@@ -144,7 +144,11 @@ class CausalLanguageModelCollator:
 			"labels": torch.tensor(labels, dtype=torch.long),
 		}
 
-def collect_examples(data_dir: Path, max_files: int | None = None) -> list[list[dict[str, str]]]:
+def collect_examples(
+	data_dir: Path,
+	max_files: int | None = None,
+	folders: Sequence[str] = ("documentation", "trainingrepos", "automationexamples"),
+) -> list[list[dict[str, str]]]:
 	examples: list[list[dict[str, str]]] = []
 	files_seen = 0
 	jsonl_dir = data_dir / "automationexamples"
@@ -167,19 +171,16 @@ def collect_examples(data_dir: Path, max_files: int | None = None) -> list[list[
 						if messages:
 							examples.append(messages)
 
-	for folder_name in ("documentation", "trainingrepos"):
+	for folder_name in folders:
 		folder = data_dir / folder_name
 		if not folder.exists():
 			continue
 		for path in sorted(folder.rglob("*")):
 			if not path.is_file() or any(part in SKIP_DIRECTORIES for part in path.parts):
 				continue
-			if folder_name == "documentation":
-				if path.suffix.casefold() != ".data":
-					continue
-			else:
-				if path.suffix.casefold() not in SOURCE_EXTENSIONS:
-					continue
+			is_documentation = path.suffix.casefold() == ".data"
+			if not is_documentation and path.suffix.casefold() not in SOURCE_EXTENSIONS:
+				continue
 			if max_files is not None and files_seen >= max_files:
 				break
 			files_seen += 1
@@ -189,7 +190,7 @@ def collect_examples(data_dir: Path, max_files: int | None = None) -> list[list[
 				print(f"Skipping unreadable file {path}: {exc}")
 				continue
 			for chunk_number, chunk in enumerate(split_text(text), start=1):
-				if folder_name == "documentation":
+				if is_documentation:
 					prompt = "Study this technical reference passage and reproduce it accurately."
 				else:
 					prompt = (
@@ -229,7 +230,7 @@ def ensure_training_data(data_dir: Path) -> None:
 	if not missing_folders:
 		return
 
-	download_script = Path(__file__).resolve().parent.parent / "download_data.py"
+	download_script = Path(__file__).resolve().parent / "download_data.py"
 	print(f"Missing training data folders: {', '.join(missing_folders)}. Downloading data...")
 	subprocess.run([sys.executable, str(download_script)], check=True)
 

@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 from typing import Any
 
+from pathlib import Path
+
 DEFAULT_MODEL = "Qwen/Qwen2.5-Coder-3B-Instruct"
 DEFAULT_SYSTEM_PROMPT = "You are a helpful coding assistant."
 MAX_HISTORY_TURNS = 8

@@ -37,7 +37,13 @@ def main() -> None:
 			"Install dependencies with: python -m pip install torch transformers peft accelerate"
 		) from exc
 
-	examples = collect_examples(args.data_dir, args.max_files)
+	training_folders = [
+		folder.strip()
+		for folder in input("Enter training directories (comma-separated): ").split(",")
+		if folder.strip()
+	]
+
+	examples = collect_examples(args.data_dir, args.max_files, training_folders)
 	if not examples:
 		raise SystemExit(f"No usable training examples found under {args.data_dir}")
 	print(f"Loaded {len(examples)} examples from {args.data_dir}")

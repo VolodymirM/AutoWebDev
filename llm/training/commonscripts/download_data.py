@@ -118,7 +118,8 @@ def main() -> None:
 	except ImportError as exc:
 		raise SystemExit("Install the dependency with: python -m pip install huggingface_hub") from exc
 
-	destination = Path(__file__).resolve().parent / "automationexamples"
+	training_dir = Path(__file__).resolve().parent.parent
+	destination = training_dir / "automationexamples"
 	snapshot_download(
 		repo_id="ByteDance-Seed/Multi-SWE-bench",
 		repo_type="dataset",
@@ -133,7 +134,7 @@ def main() -> None:
 			metadata_dir.parent.rmdir()
 
 	print(f"Dataset downloaded to: {destination}")
-	download_repositories(Path(__file__).resolve().parent / "trainingrepos")
+	download_repositories(training_dir / "trainingrepos")
 
 
 if __name__ == "__main__":
