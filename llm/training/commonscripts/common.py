@@ -207,12 +207,16 @@ def parse_args(continuing: bool = False) -> argparse.Namespace:
 		parser.add_argument("--checkpoint", type=Path, required=True)
 	parser.add_argument("--model", default=MODEL_NAME)
 	parser.add_argument("--data-dir", type=Path, default=data_dir)
+	if not continuing:
+		parser.add_argument(
+			"--custom-name",
+			default="qwen2.5-coder-3b-lora",
+			help="Name of the model folder under running/models.",
+		)
 	parser.add_argument(
 		"--output-dir",
 		type=Path,
-		default=None
-		if continuing
-		else data_dir.parent / "running" / "qwen2.5-coder-3b-lora",
+		default=None,
 	)
 	parser.add_argument("--max-seq-length", type=int, default=2048)
 	parser.add_argument("--epochs", type=float, default=1.0)
@@ -221,7 +225,18 @@ def parse_args(continuing: bool = False) -> argparse.Namespace:
 	parser.add_argument("--learning-rate", type=float, default=2e-4)
 	parser.add_argument("--max-files", type=int, default=None)
 	parser.add_argument("--use-4bit", action="store_true")
-	return parser.parse_args()
+	args = parser.parse_args()
+	if not continuing and args.output_dir is None:
+		if (
+			not args.custom_name
+			or Path(args.custom_name).name != args.custom_name
+			or args.custom_name in {".", ".."}
+		):
+			parser.error("--custom-name must be a single folder name.")
+		args.output_dir = (
+			data_dir.parent / "running" / "models" / args.custom_name
+		)
+	return args
 
 def ensure_training_data(data_dir: Path) -> None:
 	data_dir = data_dir.resolve()

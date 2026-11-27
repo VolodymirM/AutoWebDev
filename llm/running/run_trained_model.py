@@ -6,7 +6,8 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-DEFAULT_ADAPTER_DIR = Path(__file__).resolve().parent / "qwen2.5-coder-3b-lora"
+MODEL_DIR = Path(__file__).resolve().parent / "models"
+DEFAULT_ADAPTER_NAME = "qwen2.5-coder-3b-lora"
 DEFAULT_SYSTEM_PROMPT = "You are a helpful coding assistant."
 MAX_HISTORY_TURNS = 8
 
@@ -14,10 +15,15 @@ MAX_HISTORY_TURNS = 8
 def parse_args() -> argparse.Namespace:
 	parser = argparse.ArgumentParser(description=__doc__)
 	parser.add_argument(
+		"--custom-name",
+		default=DEFAULT_ADAPTER_NAME,
+		help="Select an adapter folder by name under running/models.",
+	)
+	parser.add_argument(
 		"--adapter-dir",
 		type=Path,
-		default=DEFAULT_ADAPTER_DIR,
-		help="Path to the saved LoRA adapter directory.",
+		default=None,
+		help="Path to the adapter directory; overrides --custom-name.",
 	)
 	parser.add_argument(
 		"--base-model",
@@ -43,7 +49,16 @@ def parse_args() -> argparse.Namespace:
 	parser.add_argument("--max-new-tokens", type=int, default=512)
 	parser.add_argument("--temperature", type=float, default=0.7)
 	parser.add_argument("--top-p", type=float, default=0.9)
-	return parser.parse_args()
+	args = parser.parse_args()
+	if args.adapter_dir is None:
+		if (
+			not args.custom_name
+			or Path(args.custom_name).name != args.custom_name
+			or args.custom_name in {".", ".."}
+		):
+			parser.error("--custom-name must be a single folder name.")
+		args.adapter_dir = MODEL_DIR / args.custom_name
+	return args
 
 
 def load_model(
