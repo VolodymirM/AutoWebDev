@@ -152,7 +152,7 @@ def collect_examples(
 	examples: list[list[dict[str, str]]] = []
 	files_seen = 0
 	jsonl_dir = data_dir / "automationexamples"
-	if jsonl_dir.exists():
+	if "automationexamples" in folders and jsonl_dir.exists():
 		for path in sorted(jsonl_dir.rglob("*.jsonl")):
 			if max_files is not None and files_seen >= max_files:
 				break

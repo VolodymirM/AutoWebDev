@@ -1,0 +1,19 @@
+package com.uni.autoweb.controllers;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.uni.autoweb.dataentities.Message;
+
+@RestController
+@RequestMapping("/messages")
+public class MessageController {
+
+    @GetMapping("/")
+    public Message getMessage() {
+        return new Message(Long.valueOf(123), "Hello, World!");
+    }
+    
+
+}
