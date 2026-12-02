@@ -4,16 +4,16 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.uni.autoweb.dataentities.LLM;
 import com.uni.autoweb.dataentities.Message;
 import com.uni.autoweb.dataentities.Response;
-import com.uni.autoweb.dataentities.LLM;
 import com.uni.autoweb.repositories.MessageRepository;
 
 @Service 
 public class MessageService {
 
-    MessageRepository messageRepository;
-    ResponseService responseService;
+    private final MessageRepository messageRepository;
+    private final ResponseService responseService;
 
     public MessageService(MessageRepository messageRepository, ResponseService responseService) {
         this.messageRepository = messageRepository;

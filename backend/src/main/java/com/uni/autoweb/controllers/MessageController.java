@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.uni.autoweb.dataentities.Message;
+import com.uni.autoweb.dataentities.PostMessageRequest;
 import com.uni.autoweb.dataentities.Response;
-import com.uni.autoweb.records.PostMessageRequest;
 import com.uni.autoweb.services.MessageService;
 
 @RestController

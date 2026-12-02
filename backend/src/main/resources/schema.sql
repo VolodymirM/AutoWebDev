@@ -16,6 +16,5 @@ CREATE TABLE IF NOT EXISTS response (
     user_id BIGINT NOT NULL REFERENCES app_user(id),
     message_id BIGINT NOT NULL REFERENCES message(id),
     model VARCHAR(255),
-    created_at TIMESTAMP NOT NULL,
     content VARCHAR(255)
 );
