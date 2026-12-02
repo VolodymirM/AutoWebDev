@@ -1,5 +1,7 @@
 package com.uni.autoweb.controllers;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -8,10 +10,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.uni.autoweb.dataentities.Message;
+import com.uni.autoweb.dataentities.Response;
+import com.uni.autoweb.records.PostMessageRequest;
 import com.uni.autoweb.services.MessageService;
 
 @RestController
-@RequestMapping("/messages")
+@RequestMapping("/messages/{userId}")
 public class MessageController {
 
     MessageService messageService;
@@ -19,18 +23,15 @@ public class MessageController {
     public MessageController(MessageService messageService) {
         this.messageService = messageService;
     }
-
-    @GetMapping("/")
-    public Message getMessage() {
-        return new Message(Long.valueOf(123), "Hello, World!");
+    
+    @GetMapping
+    public List<Message> getMessagesByUserId(@PathVariable Long userId) {
+        return messageService.getMessagesByUserId(userId);
     }
 
-    @PostMapping("/{userId}")
-    public void postMessage(@PathVariable Long userId, @RequestBody String content) {
-        Message message = new Message(userId, content);
-        messageService.postMessage(message);
+    @PostMapping
+    public Response postMessage(@PathVariable Long userId, @RequestBody PostMessageRequest request) {
+        Message message = new Message(userId, request.content());
+        return messageService.postMessage(message, request.model());
     }
-    
-    
-
 }
