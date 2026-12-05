@@ -24,7 +24,8 @@ public class MessageService {
         return messageRepository.findByUserIdOrderByCreatedAtAsc(userId);
     }
 
-    public Response postMessage(Message message, LLM model) {
+    public Response postMessage(Long userId, String content, LLM model) {
+        Message message = new Message(userId, content);
         messageRepository.save(message);
         return responseService.generateResponse(message, model);
     }

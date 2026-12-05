@@ -1,10 +1,26 @@
 package com.uni.autoweb.controllers;
 
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.uni.autoweb.dataentities.PostUserRequest;
+import com.uni.autoweb.dataentities.User;
+import com.uni.autoweb.services.UserService;
+
+
 @RestController 
-@RequestMapping("/users")
 public class UserController {
+
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @PostMapping("/register")
+    public User postUser(@RequestBody PostUserRequest request) {
+        return userService.register(request.username(), request.password());
+    }
 
 }

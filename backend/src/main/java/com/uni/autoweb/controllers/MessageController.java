@@ -31,7 +31,6 @@ public class MessageController {
 
     @PostMapping
     public Response postMessage(@PathVariable Long userId, @RequestBody PostMessageRequest request) {
-        Message message = new Message(userId, request.content());
-        return messageService.postMessage(message, request.model());
+        return messageService.postMessage(userId, request.content(), request.model());
     }
 }

@@ -18,7 +18,7 @@ public class ResponseService {
         this.responseRepository = responseRepository;
     }
 
-    public Response generateResponse(Message message, LLM model) { // TODO: Implement response generation logic, place responce into database
+    public Response generateResponse(Message message, LLM model) { // TODO: Implement response generation logic using a separate service for LLM connection, place responce into database
         return new Response(message.getUserId(), message.getUserId(), model, message.getContent()); // Placeholder implementation
     }
 
