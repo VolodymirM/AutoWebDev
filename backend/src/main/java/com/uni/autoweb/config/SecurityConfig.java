@@ -12,7 +12,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import com.uni.autoweb.filters.JWTFilter;
 import com.uni.autoweb.services.MyUserDetailsService;
 
 @Configuration
@@ -20,9 +22,11 @@ import com.uni.autoweb.services.MyUserDetailsService;
 public class SecurityConfig {
     
     private final MyUserDetailsService userDetailsService;
+    private final JWTFilter jwtFilter;
 
-    public SecurityConfig(MyUserDetailsService userDetailsService) {
+    public SecurityConfig(MyUserDetailsService userDetailsService, JWTFilter jwtFilter) {
         this.userDetailsService = userDetailsService;
+        this.jwtFilter = jwtFilter;
     }
 
     @Bean
@@ -33,10 +37,10 @@ public class SecurityConfig {
                 .requestMatchers("/register", "/login")
                 .permitAll()
                 .anyRequest().authenticated())
-                // .formLogin(form -> form.disable())// .formLogin(Customizer.withDefaults())
             .httpBasic(Customizer.withDefaults())
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
             .build();
     }
 
