@@ -23,4 +23,9 @@ public class UserController {
         return userService.register(request.username(), request.password());
     }
 
+    @PostMapping("/login")
+    public String login(@RequestBody PostUserRequest request) {
+        return userService.verify(request.username(), request.password());
+    }
+
 }
