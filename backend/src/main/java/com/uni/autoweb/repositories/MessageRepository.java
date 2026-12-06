@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.uni.autoweb.dataentities.Message;
+import com.uni.autoweb.model.Message;
 
 public interface MessageRepository extends JpaRepository<Message, Long> {
 

@@ -4,9 +4,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.uni.autoweb.dataentities.LLM;
-import com.uni.autoweb.dataentities.Message;
-import com.uni.autoweb.dataentities.Response;
+import com.uni.autoweb.model.LLM;
+import com.uni.autoweb.model.Message;
+import com.uni.autoweb.model.Response;
 import com.uni.autoweb.repositories.ResponseRepository;
 
 @Service

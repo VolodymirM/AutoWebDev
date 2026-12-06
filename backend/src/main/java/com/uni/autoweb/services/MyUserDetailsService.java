@@ -3,10 +3,10 @@ package com.uni.autoweb.services;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.stereotype.Service; 
+import org.springframework.stereotype.Service;
 
-import com.uni.autoweb.dataentities.User;
-import com.uni.autoweb.dataentities.UserPrincipal;
+import com.uni.autoweb.model.User;
+import com.uni.autoweb.model.UserPrincipal;
 import com.uni.autoweb.repositories.UserRepository;
 
 @Service 

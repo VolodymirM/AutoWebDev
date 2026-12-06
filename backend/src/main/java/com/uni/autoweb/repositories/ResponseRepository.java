@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.uni.autoweb.dataentities.Response;
+import com.uni.autoweb.model.Response;
 
 public interface ResponseRepository extends JpaRepository<Response, Long> {
 

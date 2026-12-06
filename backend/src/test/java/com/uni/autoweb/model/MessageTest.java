@@ -1,4 +1,4 @@
-package com.uni.autoweb.dataentities;
+package com.uni.autoweb.model;
 
 import org.junit.jupiter.api.Test;
 

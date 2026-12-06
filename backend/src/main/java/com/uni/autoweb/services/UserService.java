@@ -6,7 +6,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.uni.autoweb.dataentities.User;
+import com.uni.autoweb.model.User;
 import com.uni.autoweb.repositories.UserRepository;
 
 @Service 

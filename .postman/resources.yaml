@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 5b5b38d8-c3b4-422a-aeb2-37c2ee6c020c
+
+localResources:
+  collections:
+    - ../llm/training/trainingrepos/e-commerce-fullstack_springboot_angular_aws/eCommerce
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../llm/training/trainingrepos/e-commerce-fullstack_springboot_angular_aws/eCommerce: cb0eccb2-8b71-4481-9378-184591930c68

@@ -4,8 +4,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.uni.autoweb.dataentities.PostUserRequest;
-import com.uni.autoweb.dataentities.User;
+import com.uni.autoweb.dto.PostUserRequest;
+import com.uni.autoweb.model.User;
 import com.uni.autoweb.services.UserService;
 
 

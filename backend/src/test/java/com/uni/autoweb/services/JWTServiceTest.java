@@ -27,4 +27,5 @@ public class JWTServiceTest {
         System.out.println("Validating token for username: " + username);
         assertTrue(jwtService.validateToken(token, new org.springframework.security.core.userdetails.User(username, "", new java.util.ArrayList<>())));
     }
+
 }

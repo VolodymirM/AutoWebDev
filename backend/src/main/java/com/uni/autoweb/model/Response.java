@@ -1,5 +1,4 @@
-package com.uni.autoweb.dataentities;
-
+package com.uni.autoweb.model;
 import java.util.Comparator;
 import java.util.Objects;
 
@@ -27,7 +26,7 @@ public class Response implements Comparable<Response> {
     public Response(Long userId, Long messageId, LLM model, String content) {
         this.userId = userId;
         this.messageId = messageId;
-        this.model = model.getValue();
+        this.model = model.toString();
         this.content = content;
     }
 
