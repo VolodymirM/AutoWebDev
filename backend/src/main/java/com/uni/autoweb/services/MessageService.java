@@ -38,8 +38,6 @@ public class MessageService {
         for (Message message : messages) {
             Response response = responsesByMessageId.get(message.getId());
             messageAndResponsePairs.add(new MessageAndResponsePair(message, response));
-            if (response != null) {
-            }
         }
 
         return new GetMessagesAndResponses(messageAndResponsePairs);
