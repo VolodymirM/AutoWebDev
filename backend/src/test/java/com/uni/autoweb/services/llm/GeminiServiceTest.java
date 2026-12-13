@@ -11,46 +11,37 @@ public class GeminiServiceTest {
     private GeminiService geminiService;
     
     private static final String PROMPT = "Write a simple Java function sum(int a, int b) that adds two numbers";
-    private String model;
     
     @Test
     public void testGenerateWithGemini4Hydrogen() {
-        model = "gemini-4-hydrogen";
-        String result = geminiService.generate(model, PROMPT);
-        printResult(model, result);
+        assertGeneratesResponse("gemini-4-hydrogen");
     }
 
     @Test
     public void testGenerateWithGemini38Flash() {
-        model = "gemini-3.8-flash";
-        String result = geminiService.generate(model, PROMPT);
-        printResult(model, result);
+        assertGeneratesResponse("gemini-3.8-flash");
     }
 
     @Test
     public void testGenerateWithGemini36Flash() {
-        model = "gemini-3.6-flash";
-        String result = geminiService.generate(model, PROMPT);
-        printResult(model, result);
+        assertGeneratesResponse("gemini-3.6-flash");
     }
 
     @Test
     public void testGenerateWithGemini35FlashLite() {
-        model = "gemini-3.5-flash-lite";
-        String result = geminiService.generate(model, PROMPT);
-        printResult(model, result);
+        assertGeneratesResponse("gemini-3.5-flash-lite");
     }
 
     @Test
     public void testGenerateWithGemini31FlashLite() {
-        model = "gemini-3.1-flash-lite";
-        String result = geminiService.generate(model, PROMPT);
-        printResult(model, result);
+        assertGeneratesResponse("gemini-3.1-flash-lite");
     }
 
-    private void printResult(String model, String result) {
+    private void assertGeneratesResponse(String model) {
+        String result = geminiService.generate(model, PROMPT);
         Assertions.assertNotNull(result);
-        Assertions.assertTrue(result.contains("sum(int a, int b)"));
+        Assertions.assertFalse(result.isBlank());
+        Assertions.assertTrue(result.contains("int sum(int a, int b)"));
         System.out.println("Model: " + model + "\n");
         System.out.println(result + "\n");
     }

@@ -6,13 +6,14 @@ import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
 
 @Service
-public class GeminiService {
+public class GeminiService implements LlmProvider {
     private final Client client;
     
     public GeminiService(Client client) {
         this.client = client;
     }
 
+    @Override
     public String generate(String model, String prompt) {
         GenerateContentResponse response =
                 client.models.generateContent(model, prompt, null);
