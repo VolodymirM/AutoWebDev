@@ -1,7 +1,3 @@
 package com.uni.autoweb.dto;
-
-import com.uni.autoweb.model.LLM;
-
-public record PostMessageRequest(String content, LLM model) {
-    
-}
+        
+public record PostMessageRequest(String content, String model) {}

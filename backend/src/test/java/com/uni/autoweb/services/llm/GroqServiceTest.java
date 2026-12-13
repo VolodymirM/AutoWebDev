@@ -9,7 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 public class GroqServiceTest {
     @Autowired
     private GroqService groqService;
-    
+    private final GroqService.Models models = new GroqService.Models();
     private static final String PROMPT = "Write a simple Java function sum(int a, int b) that adds two numbers";
 
     @Test
@@ -30,6 +30,19 @@ public class GroqServiceTest {
     @Test
     public void testGenerateWithQwen38_27b() {
         assertGeneratesResponse("qwen/qwen3.8-27b");
+    }
+
+    @Test
+    public void testModelFound() {
+        Assertions.assertTrue(models.has("allam-2-7b"));
+        Assertions.assertTrue(models.has("openai/gpt-oss-120b"));
+        Assertions.assertTrue(models.has("openai/gpt-oss-20b"));
+        Assertions.assertTrue(models.has("qwen/qwen3.8-27b"));
+    }
+
+    @Test
+    public void testModelNotFound() {
+        Assertions.assertFalse(models.has("non-existent-model"));
     }
 
     private void assertGeneratesResponse(String model) {

@@ -11,7 +11,6 @@ import com.uni.autoweb.repositories.UserRepository;
 
 @Service 
 public class MyUserDetailsService implements UserDetailsService {
-
     private final UserRepository userRepository;
 
     public MyUserDetailsService(UserRepository userRepository) {

@@ -20,7 +20,6 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @Component
 public class JWTFilter extends OncePerRequestFilter {
-
     private final JWTService jwtService;
     private final ApplicationContext context;
 

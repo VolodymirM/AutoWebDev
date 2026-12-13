@@ -7,6 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.uni.autoweb.model.Message;
 
 public interface MessageRepository extends JpaRepository<Message, Long> {
-
     List<Message> findByUserIdOrderByCreatedAtAsc(Long userId);
 }

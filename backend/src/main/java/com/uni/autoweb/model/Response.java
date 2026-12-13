@@ -13,7 +13,6 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor 
 public class Response implements Comparable<Response> {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -23,10 +22,10 @@ public class Response implements Comparable<Response> {
     private String model;
     private String content;
 
-    public Response(Long userId, Long messageId, LLM model, String content) {
+    public Response(Long userId, Long messageId, String model, String content) {
         this.userId = userId;
         this.messageId = messageId;
-        this.model = model.toString();
+        this.model = model;
         this.content = content;
     }
 
@@ -36,7 +35,7 @@ public class Response implements Comparable<Response> {
                 "id=" + id +
                 ", userId=" + userId +
                 ", messageId=" + messageId +
-                ", model=" + model +
+                ", model='" + model + '\'' +
                 ", content='" + content + '\'' +
                 '}';
     }

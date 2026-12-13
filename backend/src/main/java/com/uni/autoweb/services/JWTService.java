@@ -20,7 +20,6 @@ import io.jsonwebtoken.security.Keys;
 
 @Service
 public class JWTService {
-
     private String secretKey;
 
     public JWTService() {

@@ -16,7 +16,6 @@ import com.uni.autoweb.services.MessageService;
 @RestController
 @RequestMapping("/messages")
 public class MessageController {
-
     MessageService messageService;
 
     public MessageController(MessageService messageService) {

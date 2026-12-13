@@ -9,14 +9,12 @@ import org.springframework.stereotype.Service;
 
 import com.uni.autoweb.dto.GetMessagesAndResponses;
 import com.uni.autoweb.dto.MessageAndResponsePair;
-import com.uni.autoweb.model.LLM;
 import com.uni.autoweb.model.Message;
 import com.uni.autoweb.model.Response;
 import com.uni.autoweb.repositories.MessageRepository;
 
 @Service 
 public class MessageService {
-
     private final MessageRepository messageRepository;
     private final ResponseService responseService;
 
@@ -43,10 +41,9 @@ public class MessageService {
         return new GetMessagesAndResponses(messageAndResponsePairs);
     }
 
-    public Response postMessage(Long userId, String content, LLM model) {
+    public Response postMessage(Long userId, String content, String model) {
         Message message = new Message(userId, content);
         messageRepository.save(message);
         return responseService.generateResponse(message, model);
     }
-
 }

@@ -11,7 +11,6 @@ import com.uni.autoweb.repositories.UserRepository;
 
 @Service 
 public class UserService {
-
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder = new BCryptPasswordEncoder(10);
     private final AuthenticationManager authenticationManager;

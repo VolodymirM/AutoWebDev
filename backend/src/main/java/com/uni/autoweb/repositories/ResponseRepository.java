@@ -7,7 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.uni.autoweb.model.Response;
 
 public interface ResponseRepository extends JpaRepository<Response, Long> {
-
     List<Response> findByUserIdOrderByMessageIdAsc(Long userId);
-
 }

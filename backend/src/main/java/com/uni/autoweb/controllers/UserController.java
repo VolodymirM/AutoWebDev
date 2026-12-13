@@ -11,7 +11,6 @@ import com.uni.autoweb.services.UserService;
 
 @RestController 
 public class UserController {
-
     private final UserService userService;
 
     public UserController(UserService userService) {
@@ -27,5 +26,4 @@ public class UserController {
     public String login(@RequestBody PostUserRequest request) {
         return userService.verify(request.username(), request.password());
     }
-
 }

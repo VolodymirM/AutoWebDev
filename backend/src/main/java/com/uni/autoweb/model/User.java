@@ -16,7 +16,6 @@ import lombok.Setter;
 @Table(name = "app_user")
 @NoArgsConstructor
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
