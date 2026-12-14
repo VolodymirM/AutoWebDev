@@ -4,7 +4,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.uni.autoweb.dto.PostLogin;
+import com.uni.autoweb.dto.Login;
+import com.uni.autoweb.dto.PostUser;
 import com.uni.autoweb.dto.PostUserRequest;
 import com.uni.autoweb.model.User;
 import com.uni.autoweb.services.UserService;
@@ -19,13 +20,14 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public User postUser(@RequestBody PostUserRequest request) {
-        return userService.register(request.username(), request.password());
+    public PostUser postUser(@RequestBody PostUserRequest request) {
+        User user = userService.register(request.username(), request.password());
+        return new PostUser(user.getId(), user.getUsername());
     }
 
     @PostMapping("/login")
-    public PostLogin login(@RequestBody PostUserRequest request) {
+    public Login login(@RequestBody PostUserRequest request) {
         String token = userService.verify(request.username(), request.password());
-        return new PostLogin("Bearer", token);
+        return new Login("Bearer", token);
     }
 }
