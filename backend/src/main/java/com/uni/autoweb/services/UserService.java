@@ -1,11 +1,13 @@
 package com.uni.autoweb.services;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.uni.autoweb.exceptions.UsernameAlreadyExistsException;
 import com.uni.autoweb.model.User;
 import com.uni.autoweb.repositories.UserRepository;
 
@@ -23,10 +25,17 @@ public class UserService {
     }
 
     public User register(String username, String password) {
+        if (userRepository.existsByUsername(username))
+            throw new UsernameAlreadyExistsException();
         String encodedPassword = bCryptPasswordEncoder.encode(password);
         User user = new User(username, encodedPassword);
-        userRepository.save(user);
-        return user;
+        try {
+            return userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException exception) {
+            if (userRepository.existsByUsername(username))
+                throw new UsernameAlreadyExistsException(exception);
+            throw exception;
+        }
     }
 
     public String verify(String username, String password) {

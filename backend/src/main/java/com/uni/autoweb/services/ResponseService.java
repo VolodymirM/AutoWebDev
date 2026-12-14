@@ -26,7 +26,7 @@ public class ResponseService {
 
     public Response generateResponse(Message message, String model) {
         String content = null;
-        if (model.equals("local"))
+        if ("local".equals(model))
             ; // TODO: Implement local model response generation logic
         else if (groqModels.has(model))
             content = groqService.generate(model, message.getContent());
