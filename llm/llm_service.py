@@ -96,7 +96,7 @@ app = FastAPI(lifespan=lifespan)
 class GenerateRequest(BaseModel):
     prompt: str = Field(min_length=1, max_length=20_000)
     system_prompt: str = "You are a helpful coding assistant."
-    max_new_tokens: int = Field(default=128, ge=1, le=256)
+    max_new_tokens: int = Field(default=128, ge=1, le=1024)
     temperature: float = Field(default=0.7, ge=0, le=2)
     top_p: float = Field(default=0.9, gt=0, le=1)
 
