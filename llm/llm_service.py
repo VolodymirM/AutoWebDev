@@ -152,7 +152,7 @@ def main():
     parser.add_argument(
         "--model",
         default=None,
-        help="Folder name under llm/running/models; omit to use the default Qwen model.",
+        help="Folder name under llm/running/models (e.g., 'model_name'); omit to use the default Qwen model.",
     )
     args = parser.parse_args()
 
