@@ -12,9 +12,14 @@ fine-tuned LLMs can support coding workflows and web application development.
 
 ## Architecture
 
-Angular frontend → Spring Boot API → Gemini / Groq / local FastAPI model service
-                            ↕
-                        PostgreSQL
+```mermaid
+flowchart LR
+  UI[Angular frontend] --> API[Spring Boot API]
+  API --> DB[(PostgreSQL)]
+  API --> Gemini[Gemini API]
+  API --> Groq[Groq API]
+  API --> Local[Local FastAPI model service]
+```
 
 ## Tech stack
 
@@ -29,7 +34,7 @@ Angular frontend → Spring Boot API → Gemini / Groq / local FastAPI model ser
  - [Google Gemini API](https://ai.google.dev/gemini-api/docs/pricing)
  - [Groq](https://console.groq.com/docs/rate-limits)
 
-# Datasets
+# Training Datasets
 
  - https://huggingface.co/datasets/ByteDance-Seed/Multi-SWE-bench
 
