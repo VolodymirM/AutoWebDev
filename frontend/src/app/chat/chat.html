@@ -1,1 +1,24 @@
-<p>chat works!</p>
+<div class="chat-container">
+  <div class="messages">
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    @for (turn of turns(); track turn.message.id) {
+      <article>
+        <p>{{ turn.message.content }}</p>
+
+        @if (turn.response) {
+          <p>{{ turn.response.content ?? 'No response content.' }}</p>
+        } @else {
+          <p>Response pending.</p>
+        }
+      </article>
+    }
+  </div>
+
+  <form class="chat-form">
+    <input type="text" name="message" placeholder="Type a message...">
+    <button type="submit">Send</button>
+  </form>
+</div>
