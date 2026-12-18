@@ -11,6 +11,6 @@ export class Login {
   private readonly authService: AuthService = inject(AuthService);
 
   onLoginSuccess() {
-    this.authService.login();
+    this.authService.login('dummy-token'); // TODO: change this to use the actual token when available
   }
 }
