@@ -1,56 +1,68 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { AuthService } from '../auth/auth';
-
-interface ChatMessage {
-  id: number;
-  content: string;
-  createdAt: string;
-}
-
-interface ChatResponse {
-  id: number;
-  content: string | null;
-  model: string;
-}
-
-interface Turn {
-  message: ChatMessage;
-  response: ChatResponse | null;
-}
-
-interface MessagesResult {
-  turns: Turn[];
-}
+import { Connection, Turn } from '../connection/connection';
 
 @Component({
+  imports: [FormsModule],
   selector: 'app-chat',
   styleUrl: './chat.scss',
   templateUrl: './chat.html',
 })
 export class Chat implements OnInit {
-  private readonly http = inject(HttpClient);
+  private readonly connection = inject(Connection);
+  private readonly authService = inject(AuthService);
   readonly turns = signal<Turn[]>([]);
   readonly error = signal<string | null>(null);
-  private readonly authService = inject(AuthService);
+  readonly pending = signal(false);
+  message = '';
+  model = 'local';
 
   ngOnInit(): void {
-    const token = this.authService.token();
-    
-    if (!token) {
+    if (!this.authService.token()) {
       this.error.set('User is not authenticated.');
       return;
     }
 
-    this.http.get<MessagesResult>('/messages', {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
-    }).subscribe({
-      next: result => this.turns.set(result.turns),
-      error: error => {
+    this.loadMessages();
+  }
+
+  onSendMessage(): void {
+    const content = this.message.trim();
+    if (!content || this.pending()) {
+      return;
+    }
+
+    this.error.set(null);
+    this.pending.set(true);
+    this.connection.postMessage(content, this.model).subscribe({
+      next: () => {
+        this.message = '';
+        this.loadMessages();
+      },
+      error: (error: HttpErrorResponse) => {
+        console.error('Could not send message', error);
+        this.error.set('Could not send the message. Check the backend and model service.');
+        this.pending.set(false);
+      },
+    });
+  }
+
+  private loadMessages(): void {
+    this.connection.getMessages().subscribe({
+      next: result => {
+        this.turns.set(result.turns);
+        this.pending.set(false);
+      },
+      error: (error: HttpErrorResponse) => {
         console.error('Could not load messages', error);
-        this.error.set('Could not load messages.');
+        this.error.set(
+          error.status === 401
+            ? 'Your session has expired. Please log in again.'
+            : 'Could not load messages. Check that the backend is running.',
+        );
+        this.pending.set(false);
       },
     });
   }

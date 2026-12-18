@@ -1,0 +1,11 @@
+{
+  "/login": {
+    "target": "http://localhost:8080"
+  },
+  "/register": {
+    "target": "http://localhost:8080"
+  },
+  "/messages": {
+    "target": "http://localhost:8080"
+  }
+}

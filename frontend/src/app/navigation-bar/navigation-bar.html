@@ -1,7 +1,7 @@
 <div class="navigation-bar">
     <a routerLink="/">Home</a>
 
-    @if (loggedIn) {
+    @if (loggedIn()) {
         <a routerLink="/chat">Chat</a>
         <button type="button" (click)="logout()">Logout</button>
     } @else {

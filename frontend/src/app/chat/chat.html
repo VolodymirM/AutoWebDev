@@ -17,8 +17,13 @@
     }
   </div>
 
-  <form class="chat-form">
-    <input type="text" name="message" placeholder="Type a message...">
-    <button type="submit">Send</button>
+  <form class="chat-form" (ngSubmit)="onSendMessage()">
+    <input
+      type="text"
+      name="message"
+      placeholder="Type a message..."
+      [(ngModel)]="message"
+      required>
+    <button type="submit" [disabled]="!message.trim() || pending()">Send</button>
   </form>
 </div>

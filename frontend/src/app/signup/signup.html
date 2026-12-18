@@ -1,9 +1,12 @@
 <div class="login-container">
-  <form>
+  <form #signupForm="ngForm" (ngSubmit)="onSignup()">
     <label for="username">Username:</label>
-    <input type="text" id="username" name="username">
+    <input type="text" id="username" name="username" [(ngModel)]="username" required>
     <label for="password">Password:</label>
-    <input type="password" id="password" name="password">
-    <button type="submit">Sign Up</button>
+    <input type="password" id="password" name="password" [(ngModel)]="password" required>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+    <button type="submit" [disabled]="signupForm.invalid || pending()">Sign Up</button>
   </form>
 </div>

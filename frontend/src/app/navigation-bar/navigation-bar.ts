@@ -10,7 +10,7 @@ import { AuthService } from '../auth/auth';
 })
 export class NavigationBar {
   private readonly authService: AuthService = inject(AuthService);
-  readonly loggedIn: boolean = this.authService.loggedIn(); 
+  readonly loggedIn = this.authService.loggedIn;
 
   logout() {
     this.authService.logout();

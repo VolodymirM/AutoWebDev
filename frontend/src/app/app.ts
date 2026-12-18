@@ -10,5 +10,4 @@ import {NavigationBar} from './navigation-bar/navigation-bar';
 })
 export class App {
   protected readonly title = signal('frontend');
-  private bearerToken: string = '';
 }
