@@ -7,6 +7,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.client.RestClientException;
 
 import com.uni.autoweb.exceptions.InvalidCredentialsException;
 import com.uni.autoweb.exceptions.UsernameAlreadyExistsException;
@@ -32,5 +33,16 @@ class ApiExceptionHandlerTest {
 
         assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
         assertEquals("Username already exists", response.getBody().get("message"));
+    }
+
+    @Test
+    void modelProviderFailureReturnsBadGateway() {
+        ApiExceptionHandler handler = new ApiExceptionHandler();
+
+        ResponseEntity<Map<String, String>> response =
+                handler.handleModelProviderFailure(new RestClientException("Upstream rejected request"));
+
+        assertEquals(HttpStatus.BAD_GATEWAY, response.getStatusCode());
+        assertEquals("The model provider request failed", response.getBody().get("message"));
     }
 }

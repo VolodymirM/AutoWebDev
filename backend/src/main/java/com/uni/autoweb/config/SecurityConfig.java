@@ -1,5 +1,6 @@
 package com.uni.autoweb.config;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -34,6 +35,7 @@ public class SecurityConfig {
 
         return http.csrf(customizer -> customizer.disable())
             .authorizeHttpRequests(request -> request
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers("/", "/index.html", "/register", "/login")
                 .permitAll()
                 .requestMatchers("/*.js", "/**/*.js", "/*.css", "/**/*.css", "/favicon.ico",

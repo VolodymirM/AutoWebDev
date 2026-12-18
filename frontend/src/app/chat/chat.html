@@ -6,10 +6,14 @@
 
     @for (turn of turns(); track turn.message.id) {
       <article>
+        <time [attr.datetime]="turn.message.createdAt">
+          {{ turn.message.createdAt | date:'yyyy-MM-dd HH:mm' }}
+        </time>
         <p>{{ turn.message.content }}</p>
 
         @if (turn.response) {
           <p>{{ turn.response.content ?? 'No response content.' }}</p>
+          <p>Model: {{ turn.response.model }}</p>
         } @else {
           <p>Response pending.</p>
         }
@@ -24,6 +28,19 @@
       placeholder="Type a message..."
       [(ngModel)]="message"
       required>
+    <label for="model">Choose a model:</label>
+    <select id="model" name="model" [(ngModel)]="model">
+      <option value="local">Local model</option>
+      <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+      <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+      <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
+      <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</option>
+      <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</option>
+      <option value="allam-2-7b">Allam 2 7B</option>
+      <option value="openai/gpt-oss-120b">OpenAI GPT OSS 120B</option>
+      <option value="openai/gpt-oss-20b">OpenAI GPT OSS 20B</option>
+      <option value="qwen/qwen3.8-27b">Qwen 3.8 27B</option>
+    </select>
     <button type="submit" [disabled]="!message.trim() || pending()">Send</button>
   </form>
 </div>

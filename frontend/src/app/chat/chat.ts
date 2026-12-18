@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -5,7 +6,7 @@ import { AuthService } from '../auth/auth';
 import { Connection, Turn } from '../connection/connection';
 
 @Component({
-  imports: [FormsModule],
+  imports: [DatePipe, FormsModule],
   selector: 'app-chat',
   styleUrl: './chat.scss',
   templateUrl: './chat.html',
@@ -37,9 +38,24 @@ export class Chat implements OnInit {
     this.error.set(null);
     this.pending.set(true);
     this.connection.postMessage(content, this.model).subscribe({
-      next: () => {
+      next: response => {
+        this.turns.update(turns => [
+          ...turns,
+          {
+            message: {
+              id: response.messageId,
+              content,
+              createdAt: new Date().toISOString(),
+            },
+            response: {
+              id: response.id,
+              content: response.content,
+              model: response.model,
+            },
+          },
+        ]);
         this.message = '';
-        this.loadMessages();
+        this.pending.set(false);
       },
       error: (error: HttpErrorResponse) => {
         console.error('Could not send message', error);

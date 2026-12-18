@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth/auth';
 
 @Component({
@@ -10,9 +10,11 @@ import { AuthService } from '../auth/auth';
 })
 export class NavigationBar {
   private readonly authService: AuthService = inject(AuthService);
+  private readonly router = inject(Router);
   readonly loggedIn = this.authService.loggedIn;
 
-  logout() {
+  logout(): void {
     this.authService.logout();
+    void this.router.navigateByUrl('/');
   }
 }

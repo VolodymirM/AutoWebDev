@@ -30,6 +30,11 @@ export interface ChatResponse {
   model: string;
 }
 
+export interface PostedMessageResponse extends ChatResponse {
+  userId: number;
+  messageId: number;
+}
+
 export interface Turn {
   message: ChatMessage;
   response: ChatResponse | null;
@@ -58,8 +63,8 @@ export class Connection {
     });
   }
 
-  postMessage(content: string, model: string): Observable<ChatResponse> {
-    return this.http.post<ChatResponse>(
+  postMessage(content: string, model: string): Observable<PostedMessageResponse> {
+    return this.http.post<PostedMessageResponse>(
       '/messages',
       { content, model },
       { headers: this.authorizationHeaders() },
