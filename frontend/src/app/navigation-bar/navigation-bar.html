@@ -1,0 +1,11 @@
+<div class="navigation-bar">
+    <a routerLink="/">Home</a>
+
+    @if (loggedIn) {
+        <a routerLink="/chat">Chat</a>
+        <button type="button" (click)="logout()">Logout</button>
+    } @else {
+        <a routerLink="/login">Login</a>
+        <a routerLink="/signup">Signup</a>
+    }
+</div>
