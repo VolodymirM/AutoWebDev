@@ -9,3 +9,81 @@ select,
 textarea {
 	font-family: inherit;
 }
+
+app-login,
+app-signup {
+	display: block;
+}
+
+.login-container {
+	display: grid;
+	min-height: calc(100vh - 4.5rem);
+	place-items: center;
+	padding: 2rem 1rem;
+	background: #f5f7fa;
+}
+
+.login-container form {
+	display: grid;
+	gap: 0.75rem;
+	width: min(100%, 28rem);
+	padding: clamp(1.5rem, 5vw, 2.5rem);
+	border: 1px solid #e2eaf2;
+	border-radius: 1rem;
+	background: #ffffff;
+	box-shadow: 0 12px 32px rgba(23, 40, 61, 0.08);
+}
+
+.login-container label {
+	color: #17283d;
+	font-weight: 600;
+}
+
+.login-container input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.75rem 0.875rem;
+	border: 1px solid #cbd6e2;
+	border-radius: 0.5rem;
+	background: #ffffff;
+	color: #17283d;
+	font: inherit;
+}
+
+.login-container input:focus-visible {
+	border-color: #1b5a8d;
+	outline: 3px solid rgba(27, 90, 141, 0.2);
+	outline-offset: 1px;
+}
+
+.login-container p[role="alert"] {
+	margin: 0.25rem 0 0;
+	color: #a32626;
+	line-height: 1.5;
+}
+
+.login-container button {
+	margin-top: 0.5rem;
+	padding: 0.8rem 1rem;
+	border: 0;
+	border-radius: 0.5rem;
+	background: #1b5a8d;
+	color: #ffffff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.login-container button:hover:not(:disabled) {
+	background: #164c78;
+}
+
+.login-container button:focus-visible {
+	outline: 3px solid rgba(27, 90, 141, 0.3);
+	outline-offset: 2px;
+}
+
+.login-container button:disabled {
+	cursor: not-allowed;
+	opacity: 0.65;
+}
