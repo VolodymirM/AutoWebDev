@@ -18,4 +18,12 @@ describe('Home', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('displays model providers in a single list', () => {
+    const list = fixture.nativeElement.querySelector('.provider-list') as HTMLUListElement;
+
+    expect(list.tagName).toBe('UL');
+    expect(list.querySelectorAll('.provider-item')).toHaveLength(2);
+    expect(list.querySelectorAll('.provider-card')).toHaveLength(0);
+  });
 });

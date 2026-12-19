@@ -32,12 +32,30 @@ describe('Chat', () => {
     expect(component).toBeTruthy();
   });
 
-  it('updates the selected model from the model selector', () => {
-    const selector: HTMLSelectElement = fixture.nativeElement.querySelector('#model');
-    selector.value = 'openai/gpt-oss-20b';
-    selector.dispatchEvent(new Event('change'));
+  it('displays every model as a separate picker option', () => {
+    const options = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.model-option'),
+    ).map(button => button.textContent?.trim());
+
+    expect(options).toHaveLength(10);
+    expect(options).toContain('Local model');
+    expect(options).toContain('Gemini 4 Hydrogen');
+    expect(options).toContain('Qwen 3.8 27B');
+  });
+
+  it('updates the selected model and closes the upward-opening picker', () => {
+    const picker: HTMLDetailsElement = fixture.nativeElement.querySelector('.model-picker');
+    const trigger = picker.querySelector('summary')!;
+    trigger.click();
+    fixture.detectChanges();
+
+    const option = Array.from(picker.querySelectorAll('.model-option'))
+      .find(button => button.textContent?.trim() === 'OpenAI GPT OSS 20B') as HTMLButtonElement;
+    option.click();
 
     expect(component.model).toBe('openai/gpt-oss-20b');
+    expect(picker.open).toBe(false);
+    expect(document.activeElement).toBe(trigger);
   });
 
   it('appends the posted message and response without reloading messages', () => {
@@ -64,6 +82,25 @@ describe('Chat', () => {
     }]);
     expect(component.message).toBe('');
     expect(component.pending()).toBe(false);
+  });
+
+  it('scrolls the message list to the bottom after receiving a response', async () => {
+    connection.postMessage.mockReturnValue(of({
+      userId: 1,
+      messageId: 26,
+      id: 12,
+      model: 'gemini-3.1-flash-lite',
+      content: 'Generated response',
+    }));
+    const messages = fixture.nativeElement.querySelector('.messages') as HTMLDivElement;
+    Object.defineProperty(messages, 'scrollHeight', { configurable: true, value: 420 });
+    component.message = 'Hello';
+
+    component.onSendMessage();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(messages.scrollTop).toBe(420);
   });
 
   it('displays the message date and response model', () => {

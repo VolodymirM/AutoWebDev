@@ -68,32 +68,35 @@
 
 .about p,
 .technology p,
-.provider-card p {
+.provider-item p {
 	margin: 0;
 	color: #526579;
 	line-height: 1.7;
 }
 
 .provider-list {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-.provider-card {
-	padding: 1.25rem;
-	border: 1px solid #e2eaf2;
-	border-radius: 0.75rem;
-	background: #ffffff;
+.provider-item {
+	padding: 1rem 0;
+	border-bottom: 1px solid #e2eaf2;
 }
 
-.provider-card h3 {
+.provider-item:last-child {
+	border-bottom: 0;
+}
+
+.provider-item h3 {
 	margin: 0 0 0.5rem;
 	font-size: 1.1rem;
 }
 
 @media (max-width: 640px) {
-	.provider-list {
-		grid-template-columns: 1fr;
+	.home {
+		min-height: calc(100vh - 3.75rem);
+		min-height: calc(100dvh - 3.75rem);
 	}
 }

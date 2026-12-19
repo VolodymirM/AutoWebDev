@@ -39,7 +39,9 @@
 }
 
 :host a:hover,
-:host a:focus-visible {
+:host a:focus-visible,
+:host button:hover,
+:host button:focus-visible {
 	color: var(--nav-accent);
 }
 
@@ -50,9 +52,14 @@
 }
 
 :host button {
+	padding: 0;
+	border: 0;
+	background: transparent;
 	color: inherit;
 	font: inherit;
+	font-weight: 500;
 	cursor: pointer;
+	transition: color 160ms ease;
 }
 
 @media (max-width: 640px) {
@@ -64,10 +71,21 @@
 		min-height: 3.75rem;
 		padding: 0.75rem 1rem;
 	}
+
+	:host a,
+	:host button {
+		display: inline-flex;
+		min-height: 44px;
+		align-items: center;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	:host a {
+		transition: none;
+	}
+
+	:host button {
 		transition: none;
 	}
 }

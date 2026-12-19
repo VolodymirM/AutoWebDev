@@ -39,7 +39,7 @@ public class SecurityConfig {
                 .requestMatchers("/", "/index.html", "/register", "/login")
                 .permitAll()
                 .requestMatchers("/*.js", "/**/*.js", "/*.css", "/**/*.css", "/favicon.ico",
-                    "/3rdpartylicenses.txt")
+                    "/favicon.png", "/images/**", "/3rdpartylicenses.txt")
                 .permitAll()
                 .anyRequest().authenticated())
             .httpBasic(httpBasic -> httpBasic.disable())
