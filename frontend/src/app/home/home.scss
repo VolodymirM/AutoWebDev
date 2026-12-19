@@ -1,0 +1,99 @@
+.home {
+	min-height: calc(100vh - 4.5rem);
+	padding: 2rem 1rem 3rem;
+	background: #f5f7fa;
+	color: #17283d;
+}
+
+.hero,
+.about,
+.providers,
+.technology {
+	width: min(100%, 1080px);
+	margin: 0 auto 2rem;
+}
+
+.hero {
+	padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+	border-radius: 1rem;
+	background: #1b5a8d;
+	color: #ffffff;
+	text-align: center;
+}
+
+.hero-image {
+	width: 6rem;
+	height: 6rem;
+	margin-bottom: 1rem;
+	border-radius: 50%;
+	background: #ffffff;
+	object-fit: contain;
+}
+
+.eyebrow {
+	margin: 0 0 1rem;
+	color: #dceaf5;
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+
+.eyebrow a {
+	color: #ffe082;
+}
+
+.hero h1 {
+	max-width: 18ch;
+	margin: 0 auto;
+	font-size: clamp(2rem, 5vw, 3.5rem);
+	line-height: 1.1;
+}
+
+.subtitle {
+	max-width: 42rem;
+	margin: 1rem auto 0;
+	color: #e5eef5;
+	line-height: 1.7;
+}
+
+.about,
+.technology {
+	padding: 1rem 0;
+}
+
+.home h2 {
+	margin: 0 0 0.75rem;
+	color: #1b5a8d;
+	font-size: 1.25rem;
+}
+
+.about p,
+.technology p,
+.provider-card p {
+	margin: 0;
+	color: #526579;
+	line-height: 1.7;
+}
+
+.provider-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.provider-card {
+	padding: 1.25rem;
+	border: 1px solid #e2eaf2;
+	border-radius: 0.75rem;
+	background: #ffffff;
+}
+
+.provider-card h3 {
+	margin: 0 0 0.5rem;
+	font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+	.provider-list {
+		grid-template-columns: 1fr;
+	}
+}
