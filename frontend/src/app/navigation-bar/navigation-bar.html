@@ -1,13 +1,13 @@
 <div class="navigation-bar">
-    <a routerLink="/">Home</a>
+    <a routerLink="/">HOME</a>
 
     @if (loggedIn()) {
-        <a routerLink="/chat">Chat</a>
-        <button type="button" (click)="logout()">Logout</button>
+        <a routerLink="/chat">CHAT</a>
+        <button type="button" (click)="logout()">LOGOUT</button>
     } @else {
         <div class="auth-links">
-            <a routerLink="/login">Log In</a>
-            <a routerLink="/signup">Sign Up</a>
+            <a routerLink="/login">LOG IN</a>
+            <a routerLink="/signup">SIGN UP</a>
         </div>
     }
 </div>
