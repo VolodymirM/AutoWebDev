@@ -1,0 +1,73 @@
+:host {
+	--nav-background: #1B5A8D;
+	--nav-foreground: #ffffff;
+	--nav-accent: #ffd166;
+
+	display: block;
+	position: relative;
+	z-index: 10;
+	color: var(--nav-foreground);
+}
+
+:host nav,
+:host .navbar,
+:host .navigation-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	min-height: 4.5rem;
+	padding: 0.75rem clamp(1rem, 5vw, 4rem);
+	font-size: 1.125rem;
+	background: var(--nav-background);
+	border-bottom: 1px solid rgba(37, 48, 71, 0.08);
+	backdrop-filter: blur(14px);
+}
+
+:host a {
+	color: inherit;
+	font-weight: 500;
+	text-decoration: none;
+	transition: color 160ms ease;
+}
+
+:host .auth-links {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	margin-left: auto;
+}
+
+:host a:hover,
+:host a:focus-visible {
+	color: var(--nav-accent);
+}
+
+:host a:focus-visible,
+:host button:focus-visible {
+	outline: 3px solid rgba(82, 103, 232, 0.35);
+	outline-offset: 3px;
+}
+
+:host button {
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+@media (max-width: 640px) {
+	:host nav,
+	:host .navbar,
+	:host .navigation-bar {
+		flex-wrap: wrap;
+		gap: 0.75rem 1rem;
+		min-height: 3.75rem;
+		padding: 0.75rem 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:host a {
+		transition: none;
+	}
+}

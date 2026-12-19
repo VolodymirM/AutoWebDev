@@ -5,7 +5,9 @@
         <a routerLink="/chat">Chat</a>
         <button type="button" (click)="logout()">Logout</button>
     } @else {
-        <a routerLink="/login">Login</a>
-        <a routerLink="/signup">Signup</a>
+        <div class="auth-links">
+            <a routerLink="/login">Log In</a>
+            <a routerLink="/signup">Sign Up</a>
+        </div>
     }
 </div>
